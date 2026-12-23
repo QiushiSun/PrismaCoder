@@ -1,4 +1,8 @@
-# Data Toolkit — Code Rendering Quality Checker
+# Data Toolkit
+
+Use [Web rubrics](web_rubrics/README.md) to generate task-specific rubrics and judge HTML and rendered screenshots. See [Multimodal algorithm data](mm-algorithm/README.md) for problem synthesis and augmentation.
+
+## Code rendering quality checkers
 
 A suite of tools for validating and rendering code outputs (SVG, Mermaid, R, Asymptote, TypeScript) from JSONL datasets. Each checker extracts code from the `output` field, renders it to PNG, and classifies entries as passed or failed.
 
@@ -53,6 +57,8 @@ Each checker produces two files in the result directory:
 ```
 data_toolkit/
 ├── README.md                   # This file
+├── web_rubrics/                # Web rubric generation and scoring
+├── mm-algorithm/               # Multimodal algorithm data pipelines
 ├── svg/
 │   ├── checker.py              # SVG checker entry point
 │   ├── utils.py                # SVG extraction, validation, rendering

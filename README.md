@@ -83,7 +83,7 @@ Candidates first pass format-specific execution or rendering checks. PrismaForge
 
 RL instructions are held out before SFT. Selection focuses on medium or hard tasks where the SFT model's rollouts receive different rubric scores, giving policy optimization a useful learning signal.
 
-The released data tools include [format-specific execution and rendering checks](data_toolkit/README.md) and [multimodal algorithm data synthesis pipelines](data_toolkit/mm-algorithm/README.md).
+The released data tools include [format-specific execution and rendering checks](data_toolkit/README.md), [web rubric synthesis and scoring](data_toolkit/web_rubrics/README.md), and [multimodal algorithm data synthesis pipelines](data_toolkit/mm-algorithm/README.md).
 
 <a id="getting-started"></a>
 ## ⚙️ Getting started
@@ -98,6 +98,7 @@ Each module documents its own dependencies, inputs, and commands. Start with the
 | Component | What it provides | Guide |
 |---|---|---|
 | Rendering checks | Validate and render SVG, Mermaid, R, Asymptote, and TypeScript outputs | [Data toolkit](data_toolkit/README.md) |
+| Web rubrics | Generate and score code and visual rubrics for screenshot reconstruction, editing, and text-to-HTML generation | [Web rubrics](data_toolkit/web_rubrics/README.md) |
 | Multimodal algorithm data | Synthesize diagram-based problems, solve competition tasks, and augment seed data | [Algorithm pipelines](data_toolkit/mm-algorithm/README.md) |
 | RL verification | Execute and score Python, SVG, and HTML rollouts from text-only prompts | [RL toolkit](rl_toolkit/README.md) |
 | VisPlotBench | Execute generated code, judge rendered outputs, and aggregate results | [VisPlotBench evaluation](evaluation/VisPlotBench/README.md) |
@@ -111,7 +112,7 @@ For multimodal algorithm data, use the [MMCode synthesis](data_toolkit/mm-algori
 
 ### Training
 
-The paper uses full-parameter SFT and RL with the Megatron backend in ms-swift. The released [RL toolkit](rl_toolkit/README.md) provides per-rollout rewards and batch metrics for integration into a training loop. Its current verifiers cover text-only prompts for Python plotting, SVG, and HTML; training scripts and the PrismaForge rubric pipeline are tracked in the [roadmap](#roadmap).
+The paper uses full-parameter SFT and RL with the Megatron backend in ms-swift. The released [RL toolkit](rl_toolkit/README.md) provides per-rollout rewards and batch metrics for integration into a training loop. Its current verifiers cover text-only prompts for Python plotting, SVG, and HTML. The [web rubric pipeline](data_toolkit/web_rubrics/README.md) can also score multiple candidates against the same saved rubrics.
 
 ### Evaluation
 
@@ -122,19 +123,20 @@ The [ChemDraw guide](evaluation/ChemDraw/README.md) includes a bundled test set 
 <a id="roadmap"></a>
 ## 🚧 Open-source roadmap
 
-Release status as of October 22, 2026.
-
 ### Code
 
 - [x] Format-specific execution and rendering checks ([`data_toolkit/`](data_toolkit/README.md))
 - [x] Multimodal algorithm data synthesis and augmentation ([`mm-algorithm/`](data_toolkit/mm-algorithm/README.md))
 - [x] Text-only Python, SVG, and HTML reward verifiers ([`rl_toolkit/`](rl_toolkit/README.md))
 - [x] [VisPlotBench](evaluation/VisPlotBench/README.md) and [ChemDraw](evaluation/ChemDraw/README.md) evaluation code
-- [ ] PrismaForge rubric synthesis, scoring, and iterative data gating
+- [x] [Web rubric synthesis and scoring](data_toolkit/web_rubrics/README.md) for screenshot reconstruction, webpage editing, and text-to-HTML generation
+- [ ] PrismaForge rubric synthesis and scoring for other domains, and iterative data gating
 - [ ] SFT and RL training scripts and configurations
 - [ ] Model inference examples and additional benchmark evaluation scripts
 
 ### Data & models
+
+Release status as of October 22, 2026.
 
 - [x] [PrismaCoder-9B-SFT](https://huggingface.co/QiushiSun/PrismaCoder-9B-SFT) and [PrismaCoder-35B-A3B-SFT](https://huggingface.co/QiushiSun/PrismaCoder-35B-A3B-SFT) checkpoints
 - [x] [PrismaCoder-9B](https://huggingface.co/QiushiSun/PrismaCoder-9B) checkpoint
